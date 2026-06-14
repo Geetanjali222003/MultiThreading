@@ -1,7 +1,5 @@
 package org.assignment.ui;
 
-import org.assignment.exception.InvalidInputException;
-
 import java.util.Scanner;
 import java.util.function.Function;
 
@@ -12,7 +10,7 @@ public class InputHelper {
             String input = scanner.nextLine().trim();
             try {
                 return validator.apply(input);
-            } catch (InvalidInputException e) {
+            } catch (IllegalArgumentException e) {
                 System.err.println("Error: " + e.getMessage());
                 System.out.println();
             }

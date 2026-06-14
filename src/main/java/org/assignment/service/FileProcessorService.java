@@ -1,12 +1,12 @@
 package org.assignment.service;
 
 import org.assignment.enums.Brand;
-import org.assignment.exception.FileProcessingException;
 import org.assignment.model.Item;
 import org.assignment.storage.InMemoryStore;
 import org.assignment.util.CSVReaderUtil;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.List;
 
 public class FileProcessorService {
@@ -28,7 +28,7 @@ public class FileProcessorService {
             int addedCount = store.addItems(items);
             System.out.println("Added " + addedCount + " new Puma items from " + file.getName());
             return addedCount;
-        }catch(FileProcessingException e){
+        }catch(IOException e){
             System.err.println("Error processing Puma file " + file.getName() + ": " + e.getMessage());
             return 0;
         }
@@ -46,7 +46,7 @@ public class FileProcessorService {
             int addedCount = store.addItems(items);
             System.out.println("Added " + addedCount + " new Nike items from " + file.getName());
             return addedCount;
-        } catch (FileProcessingException e) {
+        } catch (IOException e) {
             System.err.println("Error processing Nike file " + file.getName() + ": " + e.getMessage());
             return 0;
         }

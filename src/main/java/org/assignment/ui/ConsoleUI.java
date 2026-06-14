@@ -2,7 +2,6 @@ package org.assignment.ui;
 
 import org.assignment.enums.Brand;
 import org.assignment.enums.FilterOption;
-import org.assignment.exception.InvalidInputException;
 import org.assignment.model.Item;
 import org.assignment.service.FilterService;
 import org.assignment.util.ValidationUtil;
@@ -38,7 +37,7 @@ public class ConsoleUI {
 
                 processFilterOption(option);
 
-            } catch (InvalidInputException e) {
+            } catch (IllegalArgumentException e) {
                 System.err.println("Error: " + e.getMessage());
             } catch (Exception e) {
                 System.err.println("Unexpected error: " + e.getMessage());
@@ -73,10 +72,10 @@ public class ConsoleUI {
                 case 3 -> FilterOption.COLOR_AND_SIZE;
                 case 4 -> FilterOption.BRAND_AND_COLOR;
                 case 5 -> FilterOption.BRAND_AND_SIZE;
-                default -> throw new InvalidInputException("Invalid choice. Please enter 1-5 or 'exit'");
+                default -> throw new IllegalArgumentException("Invalid choice. Please enter 1-5 or 'exit'");
             };
         } catch (NumberFormatException e) {
-            throw new InvalidInputException("Invalid input. Please enter a number (1-5) or 'exit'");
+            throw new IllegalArgumentException("Invalid input. Please enter a number (1-5) or 'exit'");
         }
     }
 
@@ -90,7 +89,7 @@ public class ConsoleUI {
             case COLOR_AND_SIZE -> filterByColorAndSize();
             case BRAND_AND_COLOR -> filterByBrandAndColor();
             case BRAND_AND_SIZE -> filterByBrandAndSize();
-            default -> throw new InvalidInputException("Unsupported filter option");
+            default -> throw new IllegalArgumentException("Unsupported filter option");
         };
 
         ResultPrinter.print(results);

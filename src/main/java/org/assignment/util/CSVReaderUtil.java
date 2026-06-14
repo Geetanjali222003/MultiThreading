@@ -2,8 +2,6 @@ package org.assignment.util;
 
 import org.assignment.enums.Brand;
 import org.assignment.enums.ItemType;
-import org.assignment.exception.FileProcessingException;
-import org.assignment.exception.InvalidInputException;
 import org.assignment.factory.ItemFactory;
 import org.assignment.model.Item;
 
@@ -60,9 +58,9 @@ public class CSVReaderUtil {
      *
      * @param file the CSV file to read
      * @return list of PumaItem objects
-     * @throws FileProcessingException if file cannot be read
+     * @throws IOException if file cannot be read
      */
-    public static List<Item> readPumaCSV(File file){
+    public static List<Item> readPumaCSV(File file) throws IOException {
         List<Item> items = new ArrayList<>();
         int lineNumber = 0;
 
@@ -87,13 +85,13 @@ public class CSVReaderUtil {
                 try {
                     Item item = parsePumaLine(line);
                     items.add(item);
-                } catch (InvalidInputException e) {
+                } catch (IllegalArgumentException e) {
                     System.err.println("Warning: Skipping invalid line " + lineNumber + " in file "
                             + file.getName() + ": " + e.getMessage());
                 }
             }
         }catch (IOException e){
-            throw new FileProcessingException("Failed to read Puma CSV file: " + file.getName(), e);
+            throw new IOException("Failed to read Puma CSV file: " + file.getName(), e);
         }
 
         return items;
@@ -134,9 +132,9 @@ public class CSVReaderUtil {
      *
      * @param file the CSV file to read
      * @return list of NikeItem objects
-     * @throws FileProcessingException if file cannot be read
+     * @throws IOException if file cannot be read
      */
-    public static List<Item> readNikeCSV(File file){
+    public static List<Item> readNikeCSV(File file) throws IOException {
         List<Item> items = new ArrayList<>();
         int lineNumber = 0;
 
@@ -161,13 +159,13 @@ public class CSVReaderUtil {
                 try{
                     Item item = parseNikeLine(line);
                     items.add(item);
-                }catch(InvalidInputException e) {
+                }catch(IllegalArgumentException e) {
                     System.err.println("Warning: Skipping invalid line " + lineNumber + " in file "
                             + file.getName() + ": " + e.getMessage());
                 }
             }
         }catch(IOException e){
-            throw new FileProcessingException("Failed to read Nike CSV file: " + file.getName(), e);
+            throw new IOException("Failed to read Nike CSV file: " + file.getName(), e);
         }
         return items;
     }

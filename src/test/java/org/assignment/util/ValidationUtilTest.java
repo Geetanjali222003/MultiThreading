@@ -2,7 +2,6 @@ package org.assignment.util;
 
 import org.assignment.enums.Brand;
 import org.assignment.enums.ItemType;
-import org.assignment.exception.InvalidInputException;
 import org.assignment.model.Item;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -41,7 +40,7 @@ public class ValidationUtilTest {
     @NullAndEmptySource
     @ValueSource(strings = {"   ", "ADIDAS", "REEBOK", "123", "PUMA123"})
     void testValidateBrand_InvalidBrand_ShouldThrowException(String brand) {
-        assertThrows(InvalidInputException.class, () -> ValidationUtil.validateBrand(brand));
+        assertThrows(IllegalArgumentException.class, () -> ValidationUtil.validateBrand(brand));
     }
 
     @Test
@@ -63,21 +62,21 @@ public class ValidationUtilTest {
     @NullAndEmptySource
     @ValueSource(strings = {"   ", "red123", "blue!", "green@","color-red", "123", "red blue"})
     void testValidateColor_InvalidColor_ShouldThrowException(String color) {
-        assertThrows(InvalidInputException.class, () -> ValidationUtil.validateColor(color));
+        assertThrows(IllegalArgumentException.class, () -> ValidationUtil.validateColor(color));
     }
 
     @Test
     void testValidateColor_WithNumbers_ShouldThrowException() {
-        InvalidInputException exception = assertThrows(InvalidInputException.class,
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
                 () -> ValidationUtil.validateColor("red123"));
         assertTrue(exception.getMessage().contains("must contain only alphabetic characters"));
     }
 
     @Test
     void testValidateColor_WithSpecialCharacters_ShouldThrowException() {
-        assertThrows(InvalidInputException.class, () -> ValidationUtil.validateColor("red-blue"));
-        assertThrows(InvalidInputException.class, () -> ValidationUtil.validateColor("red!"));
-        assertThrows(InvalidInputException.class, () -> ValidationUtil.validateColor("red@blue"));
+        assertThrows(IllegalArgumentException.class, () -> ValidationUtil.validateColor("red-blue"));
+        assertThrows(IllegalArgumentException.class, () -> ValidationUtil.validateColor("red!"));
+        assertThrows(IllegalArgumentException.class, () -> ValidationUtil.validateColor("red@blue"));
     }
 
 
@@ -92,7 +91,7 @@ public class ValidationUtilTest {
     @ParameterizedTest
     @ValueSource(ints = {Constants.MIN_SIZE, 0, -1, -10, Constants.MAX_SIZE + 1, 100})
     void testValidateSize_InvalidSize_ShouldThrowException(int size) {
-        InvalidInputException exception = assertThrows(InvalidInputException.class,
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
                 () -> ValidationUtil.validateSize(size));
         assertTrue(exception.getMessage().contains("Size must be between"));
     }
@@ -107,11 +106,11 @@ public class ValidationUtilTest {
         assertDoesNotThrow(() -> ValidationUtil.validateSize(Constants.MAX_SIZE));
 
         // At minimum (should fail)
-        assertThrows(InvalidInputException.class,
+        assertThrows(IllegalArgumentException.class,
                 () -> ValidationUtil.validateSize(Constants.MIN_SIZE));
 
         // Just above maximum (should fail)
-        assertThrows(InvalidInputException.class,
+        assertThrows(IllegalArgumentException.class,
                 () -> ValidationUtil.validateSize(Constants.MAX_SIZE + 1));
     }
 
@@ -130,12 +129,12 @@ public class ValidationUtilTest {
     @NullAndEmptySource
     @ValueSource(strings = {"   ", "abc", "12.5", "10a", "a10", "-5"})
     void testValidateSize_InvalidSizeString_ShouldThrowException(String sizeStr) {
-        assertThrows(InvalidInputException.class, () -> ValidationUtil.validateSize(sizeStr));
+        assertThrows(IllegalArgumentException.class, () -> ValidationUtil.validateSize(sizeStr));
     }
 
     @Test
     void testValidateSize_NonNumericString_ShouldThrowException() {
-        InvalidInputException exception = assertThrows(InvalidInputException.class,
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
                 () -> ValidationUtil.validateSize("abc"));
         assertTrue(exception.getMessage().contains("must be a valid integer"));
     }
@@ -157,7 +156,7 @@ public class ValidationUtilTest {
     @NullAndEmptySource
     @ValueSource(strings = {"   ", "PANTS", "JACKET", "123", "SHOE123"})
     void testValidateType_InvalidType_ShouldThrowException(String type) {
-        assertThrows(InvalidInputException.class, () -> ValidationUtil.validateType(type));
+        assertThrows(IllegalArgumentException.class, () -> ValidationUtil.validateType(type));
     }
 
 
@@ -179,7 +178,7 @@ public class ValidationUtilTest {
     @ParameterizedTest
     @ValueSource(doubles = {-0.01, -1, -100, -999.99})
     void testValidatePrice_NegativePrice_ShouldThrowException(double price) {
-        InvalidInputException exception = assertThrows(InvalidInputException.class,
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
                 () -> ValidationUtil.validatePrice(price));
         assertTrue(exception.getMessage().contains("Price cannot be negative"));
     }
@@ -200,13 +199,13 @@ public class ValidationUtilTest {
     @NullAndEmptySource
     @ValueSource(strings = {"   ", "abc", "12.5.6", "100a", "a100", "-50"})
     void testValidatePrice_InvalidPriceString_ShouldThrowException(String priceStr) {
-        assertThrows(InvalidInputException.class, () -> ValidationUtil.validatePrice(priceStr));
+        assertThrows(IllegalArgumentException.class, () -> ValidationUtil.validatePrice(priceStr));
     }
 
 
     @Test
     void testValidatePrice_NonNumericString_ShouldThrowException() {
-        InvalidInputException exception = assertThrows(InvalidInputException.class,
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
                 () -> ValidationUtil.validatePrice("abc"));
         assertTrue(exception.getMessage().contains("must be a valid number"));
     }
@@ -222,7 +221,7 @@ public class ValidationUtilTest {
     @Test
     void testValidateCsvRowLength_InvalidRowLength_ShouldThrowException() {
         String[] invalidRow = {"1", "PUMA", "red"};
-        InvalidInputException exception = assertThrows(InvalidInputException.class,
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
                 () -> ValidationUtil.validateCsvRowLength(invalidRow, 5, "PUMA"));
         assertTrue(exception.getMessage().contains("Invalid CSV format"));
         assertTrue(exception.getMessage().contains("Expected 5 columns"));
@@ -231,14 +230,14 @@ public class ValidationUtilTest {
 
     @Test
     void testValidateCsvRowLength_NullRow_ShouldThrowException() {
-        assertThrows(InvalidInputException.class,
+        assertThrows(IllegalArgumentException.class,
                 () -> ValidationUtil.validateCsvRowLength(null, 5, "PUMA"));
     }
 
     @Test
     void testValidateCsvRowLength_EmptyRow_ShouldThrowException() {
         String[] emptyRow = {};
-        assertThrows(InvalidInputException.class,
+        assertThrows(IllegalArgumentException.class,
                 () -> ValidationUtil.validateCsvRowLength(emptyRow, 5, "PUMA"));
     }
 }

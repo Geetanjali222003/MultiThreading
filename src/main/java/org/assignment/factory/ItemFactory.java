@@ -12,7 +12,7 @@ public class ItemFactory {
      * For Nike, price must be non-null. For Puma, price should be null.
      */
     public static Item createItem(String id, Brand brand, String color, int size, ItemType type, Double price){
-        if(brand == brand.PUMA){
+        if(brand == Brand.PUMA){
             return new PumaItem(id,color,size,type);
         } else if (brand == Brand.NIKE) {
             if(price == null){
